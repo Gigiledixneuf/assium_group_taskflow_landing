@@ -1,0 +1,586 @@
+/* ============================================
+   STYLES PRINCIPAUX - TASKFLOW LANDING PAGE
+   Fichier CSS pur, sans framework
+   ============================================ */
+
+/* ---------- VARIABLES GLOBALES ---------- */
+:root {
+  --primary: #3b3bff;
+  --primary-dark: #2a2ad0;
+  --primary-light: #e9e9ff;
+  --secondary: #0f172a;
+  --gray-bg: #f8fafc;
+  --card-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+  --border-light: #eef2f6;
+  --text-dark: #1e1f2a;
+  --text-gray: #475569;
+}
+
+/* ---------- RESET ET BASE ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, 'Segoe UI', 'Inter', 'Roboto', sans-serif;
+  background: #ffffff;
+  color: var(--text-dark);
+  line-height: 1.5;
+  scroll-behavior: smooth;
+}
+
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- TYPOGRAPHIE ---------- */
+h1, h2, h3 {
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* ---------- COMPOSANTS REUTILISABLES ---------- */
+.btn-primary {
+  background: var(--primary);
+  color: white;
+  border: none;
+  padding: 14px 32px;
+  border-radius: 44px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 8px 20px rgba(59, 59, 255, 0.25);
+  display: inline-block;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-3px);
+  box-shadow: 0 15px 25px rgba(59, 59, 255, 0.3);
+}
+
+.btn-outline {
+  border: 1.5px solid var(--primary);
+  background: transparent;
+  padding: 8px 18px;
+  border-radius: 40px;
+  font-weight: 600;
+  color: var(--primary);
+  text-decoration: none;
+  transition: all 0.2s;
+}
+
+.btn-outline:hover {
+  background: var(--primary-light);
+  transform: scale(0.97);
+}
+
+.btn-link {
+  text-decoration: none;
+  font-weight: 500;
+  align-self: center;
+  color: var(--primary);
+  transition: opacity 0.2s;
+}
+
+.btn-link:hover {
+  opacity: 0.8;
+}
+
+.section {
+  padding: 80px 0;
+}
+
+.section-alt {
+  background-color: var(--gray-bg);
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.3rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.section-sub {
+  text-align: center;
+  color: var(--text-gray);
+  max-width: 640px;
+  margin: 0 auto 56px auto;
+  font-size: 1.1rem;
+}
+
+/* ---------- NAVIGATION ---------- */
+.navbar {
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border-light);
+  padding: 16px 0;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #3b3bff, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+  font-weight: 500;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: #2d3a4b;
+  transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+/* ---------- SECTION HERO ---------- */
+.hero {
+  padding: 60px 0 70px 0;
+}
+
+.hero-grid {
+  display: flex;
+  align-items: center;
+  gap: 48px;
+  flex-wrap: wrap;
+}
+
+.hero-content {
+  flex: 1;
+}
+
+.hero-badge {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 40px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 24px;
+}
+
+.hero-content h1 {
+  font-size: 3.4rem;
+  margin-bottom: 20px;
+}
+
+.hero-gradient {
+  background: linear-gradient(120deg, #3b3bff, #8b5cf6);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-description {
+  font-size: 1.2rem;
+  color: var(--text-gray);
+  margin-bottom: 32px;
+  max-width: 500px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.hero-visual {
+  flex: 1;
+  background: linear-gradient(145deg, #f1f5ff, #ffffff);
+  border-radius: 42px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: var(--card-shadow);
+  border: 1px solid rgba(59, 59, 255, 0.15);
+}
+
+/* ---------- FONCTIONNALITES ---------- */
+.features-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: center;
+}
+
+.feature-card {
+  background: white;
+  border-radius: 28px;
+  padding: 32px 24px;
+  flex: 1 1 260px;
+  transition: all 0.3s;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02);
+  border: 1px solid var(--border-light);
+}
+
+.feature-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--card-shadow);
+  border-color: #e0e7ff;
+}
+
+.feature-icon {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: var(--primary);
+}
+
+.feature-card h3 {
+  font-size: 1.5rem;
+  margin-bottom: 12px;
+}
+
+.feature-card p {
+  color: #4b5563;
+  line-height: 1.5;
+}
+
+/* ---------- TARIFS ---------- */
+.pricing-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 32px;
+}
+
+.pricing-card {
+  background: white;
+  border-radius: 36px;
+  padding: 32px 28px;
+  flex: 1 1 280px;
+  transition: transform 0.2s, box-shadow 0.2s;
+  border: 1px solid #eef2ff;
+  text-align: center;
+}
+
+.pricing-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 25px 35px -12px rgba(0, 0, 0, 0.12);
+}
+
+.pricing-popular {
+  border-top: 5px solid var(--primary);
+  position: relative;
+  background: #ffffff;
+}
+
+.popular-badge {
+  background: var(--primary);
+  color: white;
+  padding: 5px 14px;
+  border-radius: 30px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.price {
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin: 20px 0 10px;
+}
+
+.price span {
+  font-size: 1rem;
+  font-weight: normal;
+  color: #6c727f;
+}
+
+.pricing-features {
+  list-style: none;
+  margin: 28px 0;
+}
+
+.pricing-features li {
+  margin: 12px 0;
+  color: #334155;
+}
+
+.btn-pricing {
+  background: transparent;
+  border: 2px solid var(--primary);
+  padding: 12px 24px;
+  border-radius: 60px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+  width: 100%;
+}
+
+.btn-pricing:hover {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-pricing-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-pricing-primary:hover {
+  background: var(--primary-dark);
+}
+
+/* ---------- TEMOIGNAGES ---------- */
+.testimonials-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+.testimonial-card {
+  background: white;
+  border-radius: 28px;
+  padding: 28px;
+  max-width: 320px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+  border: 1px solid #f0f2f5;
+  transition: 0.2s;
+}
+
+.testimonial-card:hover {
+  box-shadow: 0 20px 30px -12px rgba(59, 59, 255, 0.1);
+}
+
+.stars {
+  color: #fbbf24;
+  margin-bottom: 16px;
+  font-size: 1.2rem;
+}
+
+.testimonial-text {
+  font-style: normal;
+  font-weight: 450;
+  line-height: 1.5;
+  margin-bottom: 20px;
+  color: #1e293b;
+}
+
+.testimonial-author {
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+.testimonial-role {
+  font-size: 0.8rem;
+  color: #5b6e8c;
+}
+
+/* ---------- FORMULAIRE DE CONTACT ---------- */
+.contact-wrapper {
+  max-width: 700px;
+  margin: 0 auto;
+  background: white;
+  padding: 40px;
+  border-radius: 48px;
+  box-shadow: var(--card-shadow);
+}
+
+.form-group {
+  margin-bottom: 24px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 32px;
+  border: 1.5px solid #e2e8f0;
+  font-family: inherit;
+  transition: 0.2s;
+  font-size: 1rem;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(59, 59, 255, 0.2);
+}
+
+textarea {
+  border-radius: 28px;
+  resize: vertical;
+}
+
+.btn-submit {
+  background: var(--primary);
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 44px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn-submit:hover {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.form-note {
+  font-size: 0.75rem;
+  margin-top: 16px;
+  text-align: center;
+  color: #6c727f;
+}
+
+/* ---------- PIED DE PAGE ---------- */
+footer {
+  background: #0f172a;
+  color: #cbd5e6;
+  padding: 48px 0 24px;
+  margin-top: 20px;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 32px;
+  margin-bottom: 32px;
+}
+
+.footer-logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, #a5b4fc, #c084fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.footer-description {
+  margin-top: 12px;
+  max-width: 260px;
+}
+
+.social-links {
+  display: flex;
+  gap: 28px;
+}
+
+.social-links a {
+  color: #cbd5e6;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.social-links a:hover {
+  color: white;
+}
+
+.footer-copyright {
+  text-align: center;
+  border-top: 1px solid #1e293b;
+  padding-top: 24px;
+  font-size: 0.85rem;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 860px) {
+  .hero-content h1 {
+    font-size: 2.4rem;
+  }
+  
+  .section {
+    padding: 56px 0;
+  }
+  
+  .contact-wrapper {
+    padding: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 20px;
+  }
+  
+  .hero-grid {
+    flex-direction: column;
+  }
+  
+  .pricing-card {
+    flex: 1 1 100%;
+  }
+  
+  .testimonial-card {
+    max-width: 100%;
+  }
+  
+  .nav-links {
+    gap: 18px;
+  }
+  
+  .navbar .nav-container {
+    flex-direction: column;
+  }
+}
+
+/* ---------- ANIMATIONS ---------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-content,
+.feature-card,
+.pricing-card,
+.testimonial-card,
+.contact-wrapper {
+  animation: fadeUp 0.5s ease-out forwards;
+}
+
+.feature-card:nth-child(2) {
+  animation-delay: 0.05s;
+}
+
+.feature-card:nth-child(3) {
+  animation-delay: 0.1s;
+}
